@@ -1,0 +1,203 @@
+{
+  "parquet_path": "E:\\CAVIS\\data\\cavis_synthetic_2m.parquet",
+  "total_rows": 2000000,
+  "num_columns": 12,
+  "columns": [
+    "timestamp",
+    "scenario_id",
+    "scenario_type",
+    "obstacle_type",
+    "distance_cm",
+    "ir_detected",
+    "distance_change",
+    "relative_velocity",
+    "time_to_collision_s",
+    "sensor_noise",
+    "risk_level",
+    "recommended_action"
+  ],
+  "seed": 42,
+  "chunk_size": 100000,
+  "missing_rate": 0.02,
+  "generation_time_s": 15.194,
+  "parquet_size_bytes": 39250617,
+  "parquet_size_mb": 37.432,
+  "uncompressed_memory_bytes": 653112222,
+  "uncompressed_memory_mb": 622.856,
+  "unique_scenarios": 57204,
+  "missing_counts": {
+    "timestamp": 0,
+    "scenario_id": 0,
+    "scenario_type": 0,
+    "obstacle_type": 0,
+    "distance_cm": 42876,
+    "ir_detected": 28649,
+    "distance_change": 98866,
+    "relative_velocity": 126697,
+    "time_to_collision_s": 876292,
+    "sensor_noise": 0,
+    "risk_level": 0,
+    "recommended_action": 0
+  },
+  "missing_pcts": {
+    "timestamp": 0.0,
+    "scenario_id": 0.0,
+    "scenario_type": 0.0,
+    "obstacle_type": 0.0,
+    "distance_cm": 2.144,
+    "ir_detected": 1.432,
+    "distance_change": 4.943,
+    "relative_velocity": 6.335,
+    "time_to_collision_s": 43.815,
+    "sensor_noise": 0.0,
+    "risk_level": 0.0,
+    "recommended_action": 0.0
+  },
+  "class_distribution": [
+    {
+      "risk_level": "LOW",
+      "count": 819821,
+      "percentage": 40.99
+    },
+    {
+      "risk_level": "MODERATE",
+      "count": 211646,
+      "percentage": 10.58
+    },
+    {
+      "risk_level": "HIGH",
+      "count": 195836,
+      "percentage": 9.79
+    },
+    {
+      "risk_level": "CRITICAL",
+      "count": 772697,
+      "percentage": 38.63
+    }
+  ],
+  "scenario_distribution": [
+    {
+      "scenario_type": "stationary_obstacle",
+      "count": 200464,
+      "percentage": 10.02
+    },
+    {
+      "scenario_type": "approaching_obstacle",
+      "count": 204850,
+      "percentage": 10.24
+    },
+    {
+      "scenario_type": "receding_obstacle",
+      "count": 199209,
+      "percentage": 9.96
+    },
+    {
+      "scenario_type": "moving_obstacle",
+      "count": 204173,
+      "percentage": 10.21
+    },
+    {
+      "scenario_type": "sudden_appearance",
+      "count": 199040,
+      "percentage": 9.95
+    },
+    {
+      "scenario_type": "noisy_sensor",
+      "count": 195422,
+      "percentage": 9.77
+    },
+    {
+      "scenario_type": "ir_inconsistent",
+      "count": 199343,
+      "percentage": 9.97
+    },
+    {
+      "scenario_type": "missing_readings",
+      "count": 199173,
+      "percentage": 9.96
+    },
+    {
+      "scenario_type": "varied_distance_distribution",
+      "count": 199177,
+      "percentage": 9.96
+    },
+    {
+      "scenario_type": "varied_velocity_regime",
+      "count": 199149,
+      "percentage": 9.96
+    }
+  ],
+  "obstacle_distribution": [
+    {
+      "obstacle_type": "vehicle",
+      "count": 403623,
+      "percentage": 20.18
+    },
+    {
+      "obstacle_type": "pedestrian",
+      "count": 402916,
+      "percentage": 20.15
+    },
+    {
+      "obstacle_type": "cyclist",
+      "count": 398276,
+      "percentage": 19.91
+    },
+    {
+      "obstacle_type": "barrier",
+      "count": 398420,
+      "percentage": 19.92
+    },
+    {
+      "obstacle_type": "debris",
+      "count": 396765,
+      "percentage": 19.84
+    }
+  ],
+  "numeric_summary": {
+    "distance_cm": {
+      "count": 1957124,
+      "mean": 127.3913,
+      "std": 128.4587,
+      "min": 2.0,
+      "max": 400.0
+    },
+    "ir_detected": {
+      "count": 1971351,
+      "mean": 0.3642,
+      "std": 0.4812,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "distance_change": {
+      "count": 1901134,
+      "mean": -5.7495,
+      "std": 18.9929,
+      "min": -389.78,
+      "max": 36.4
+    },
+    "relative_velocity": {
+      "count": 1873303,
+      "mean": -20.7509,
+      "std": 58.5561,
+      "min": -239.42,
+      "max": 133.63
+    },
+    "time_to_collision_s": {
+      "count": 1123708,
+      "mean": 10.1378,
+      "std": 24.771,
+      "min": 0.01,
+      "max": 120.0
+    },
+    "sensor_noise": {
+      "count": 2000000,
+      "mean": 0.0024,
+      "std": 3.7595,
+      "min": -93.424,
+      "max": 93.963
+    }
+  },
+  "synthetic_notice": "SYNTHETIC DATASET NOTICE: Both sensor features and risk_level labels are synthetically generated from simulated kinematic scenarios with sensor noise, IR inconsistencies, and missing readings. Synthetic labels do NOT represent ground-truth real-world collision outcomes, and models trained on this data are NOT validated on real vehicle telemetry.",
+  "label_methodology": "Synthetic risk_level labels are computed from the latent (pre-noise) kinematic state (true distance, true closing velocity, true step delta, true near-field IR, and vulnerable-obstacle proximity weighting) with minor boundary stochasticity, while observed features include ultrasonic jitter, multipath spikes, IR optical inconsistencies, and missing frames. This separates the noisy ML classification task from the live deterministic rule-based CollisionDecisionEngine."
+}
